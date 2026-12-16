@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGPA calculator</title>
+<meta name="description" content="Work out your CGPA on the 5-point scale and what you need to reach your target.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="result" aria-live="polite">
+    <p class="label">Your CGPA</p>
+    <p class="score" id="score">0.00</p>
+    <p class="class" id="class">Add a course to begin</p>
+    <div class="ruler" aria-hidden="true">
+      <div class="track"><i style="left:30%"></i><i style="left:48%"></i><i style="left:70%"></i><i style="left:90%"></i><b id="marker"></b></div>
+      <div class="ticks"><span style="left:30%">1.5</span><span style="left:48%">2.4</span><span style="left:70%">3.5</span><span style="left:90%">4.5</span></div>
+    </div>
+    <dl><div><dt>Units</dt><dd id="units">0</dd></div><div><dt>Quality points</dt><dd id="points">0</dd></div></dl>
+
+    <form class="target" onsubmit="return false">
+      <h2>What do I need?</h2>
+      <div class="pair">
+        <label>Target CGPA<input id="target" inputmode="decimal" value="4.50" autocomplete="off"></label>
+        <label>Units still to take<input id="remaining" inputmode="numeric" placeholder="e.g. 60" autocomplete="off"></label>
+      </div>
+      <p id="advice" class="advice">Enter how many units you have left and I'll work out the average you need.</p>
+    </form>
+  </section>
+
+  <section class="courses">
+    <header>
+      <h1>Your courses</h1>
+      <button id="demo" class="text" type="button">Fill with an example</button>
+    </header>
+    <ul id="rows"></ul>
+    <p id="empty" class="empty">No courses yet. Add your first one below.</p>
+    <div class="actions">
+      <button id="add" class="primary" type="button">Add course</button>
+      <button id="clear" class="text" type="button">Clear all</button>
+    </div>
+    <p class="note">Saved on this device only. Nothing is uploaded.</p>
+  </section>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script src="cgpa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
